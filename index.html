@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meghalaya Flavors | Authentic Cuisine</title>
+  <link href="https://fonts.cdnfonts.com/css/satoshi" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    /* ========== DESIGN SYSTEM ========== */
+    :root {
+      --primary: #0b0f19;
+      --secondary: #1a2332;
+      --accent: #6caa23;
+      --accent-light: #8bc34a;
+      --accent-dark: #4a7c1a;
+      --text: #ffffff;
+      --text-light: #e4e4e4;
+      --text-muted: #b0b0b0;
+      --card-bg: rgba(255, 255, 255, 0.08);
+      --card-border: rgba(255, 255, 255, 0.1);
+      --transition: all 0.3s ease;
+      --border-radius: 16px;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      --glass-bg: rgba(255, 255, 255, 0.05);
+      --glass-border: rgba(255, 255, 255, 0.1);
+      --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Satoshi", sans-serif;
+    }
+
+    body {
+      background: var(--primary);
+      color: var(--text);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* ===== MAIN CONTAINER ===== */
+    .food-showcase {
+      min-height: 100vh;
+      padding: 4rem 2rem;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .food-showcase::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: 
+        radial-gradient(circle at 10% 20%, rgba(108, 170, 35, 0.05) 0%, transparent 25%),
+        radial-gradient(circle at 90% 80%, rgba(108, 170, 35, 0.03) 0%, transparent 25%);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    /* ===== HEADER ===== */
+    .showcase-header {
+      text-align: center;
+      max-width: 800px;
+      margin-bottom: 4rem;
+      position: relative;
+    }
+
+    .showcase-header p {
+      font-size: 1.2rem;
+      color: var(--text-light);
+      line-height: 1.8;
+    }
+
+    /* ===== FOOD GRID ===== */
+    .food-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2.5rem;
+      max-width: 1400px;
+      width: 100%;
+    }
+
+    /* ===== FOOD CARD ===== */
+    .food-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--border-radius);
+      overflow: hidden;
+      transition: var(--transition);
+      position: relative;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      height: 480px; /* Fixed height for all cards */
+      display: flex;
+      flex-direction: column;
+    }
+
+    .food-card:hover {
+      transform: translateY(-12px);
+      border-color: var(--accent);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+    }
+
+    .card-image {
+      height: 200px; /* Fixed image height */
+      overflow: hidden;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .card-image::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(to bottom, transparent 0%, rgba(11, 15, 25, 0.4) 100%);
+      z-index: 1;
+    }
+
+    .card-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: var(--transition);
+    }
+
+    .food-card:hover .card-image img {
+      transform: scale(1.1);
+    }
+
+    .card-content {
+      padding: 1.5rem;
+      position: relative;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-content h3 {
+      font-size: 1.4rem;
+      color: var(--accent);
+      margin-bottom: 0.8rem;
+      font-weight: 700;
+    }
+
+    .card-content p {
+      color: var(--text-light);
+      margin-bottom: 1.2rem;
+      line-height: 1.6;
+      flex-grow: 1;
+      overflow: hidden;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+    }
+
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .card-tag {
+      background: rgba(108, 170, 35, 0.15);
+      color: var(--accent-light);
+      padding: 0.3rem 0.8rem;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      border: 1px solid rgba(108, 170, 35, 0.3);
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      margin-top: auto;
+      flex-shrink: 0;
+    }
+
+    .tribe-indicator {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    .tribe-indicator i {
+      color: var(--accent);
+    }
+
+    .dish-rating {
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      color: var(--accent);
+      font-size: 0.9rem;
+    }
+
+    /* ===== FEATURED DISH ===== */
+    .featured-dish {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--border-radius);
+      overflow: hidden;
+      box-shadow: var(--glass-shadow);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      margin-bottom: 2rem;
+      height: 600px; /* Fixed height for featured dish */
+    }
+
+    .featured-image {
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .featured-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .featured-content {
+      padding: 2.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .featured-badge {
+      display: inline-block;
+      background: var(--accent);
+      color: var(--primary);
+      padding: 0.5rem 1.5rem;
+      border-radius: 20px;
+      font-weight: 700;
+      margin-bottom: 1.2rem;
+      align-self: flex-start;
+      font-size: 0.9rem;
+    }
+
+    .featured-content h2 {
+      font-size: 2.2rem;
+      color: var(--text);
+      margin-bottom: 1.2rem;
+      line-height: 1.2;
+    }
+
+    .featured-content p {
+      color: var(--text-light);
+      font-size: 1rem;
+      line-height: 1.7;
+      margin-bottom: 1.8rem;
+    }
+
+    .featured-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.2rem;
+    }
+
+    .featured-stat {
+      text-align: center;
+      padding: 1.2rem;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: var(--border-radius);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .featured-stat .number {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 0.4rem;
+    }
+
+    .featured-stat .label {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    /* ===== RESPONSIVE DESIGN ===== */
+    @media (max-width: 1024px) {
+      .featured-dish {
+        grid-template-columns: 1fr;
+        height: auto; /* Allow height to adjust on smaller screens */
+      }
+      
+      .featured-image {
+        height: 300px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .food-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+      
+      .food-card {
+        height: 440px; /* Slightly smaller on mobile */
+      }
+      
+      .featured-content {
+        padding: 2rem;
+      }
+      
+      .featured-content h2 {
+        font-size: 1.8rem;
+      }
+      
+      .featured-stats {
+        grid-template-columns: 1fr;
+      }
+      
+      .card-image {
+        height: 180px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .food-showcase {
+        padding: 2rem 1rem;
+      }
+      
+      .showcase-header p {
+        font-size: 1rem;
+      }
+      
+      .card-content {
+        padding: 1.2rem;
+      }
+      
+      .food-card {
+        height: 420px;
+      }
+      
+      .featured-content {
+        padding: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="food-showcase">
+    <div class="showcase-header">
+      <p>Discover the authentic flavors of Meghalaya, where traditional recipes meet the rich cultural heritage of the Khasi, Garo, and Jaintia tribes.</p>
+    </div>
+
+    <div class="food-grid">
+      <!-- Featured Dish -->
+      <div class="featured-dish">
+        <div class="featured-image">
+          <img src="https://c.ndtvimg.com/2025-06/fu2rjm84_jadoh_625x300_11_June_25.jpeg?im=FaceCrop,algorithm=dnn" alt="Jadoh - Featured Dish">
+        </div>
+        <div class="featured-content">
+          <span class="featured-badge">Signature Dish</span>
+          <h2>Jadoh: The Heart of Khasi Cuisine</h2>
+          <p>Aromatic red rice cooked with tender pork, turmeric, and a blend of local herbs. This iconic dish embodies the soul of Meghalaya's culinary tradition, served during festivals and family gatherings.</p>
+          <div class="featured-stats">
+            <div class="featured-stat">
+              <div class="number">300+</div>
+              <div class="label">Years of Tradition</div>
+            </div>
+            <div class="featured-stat">
+              <div class="number">95%</div>
+              <div class="label">Khasi Households</div>
+            </div>
+            <div class="featured-stat">
+              <div class="number">7</div>
+              <div class="label">Key Spices</div>
+            </div>
+            <div class="featured-stat">
+              <div class="number">1hr</div>
+              <div class="label">Preparation Time</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Food Cards -->
+      <div class="food-card">
+        <div class="card-image">
+          <img src="https://ik.imagekit.io/shortpedia/Voices/wp-content/uploads/2023/02/Dohkhileh@commons.jpg" alt="Dohkhlieh">
+        </div>
+        <div class="card-content">
+          <h3>Dohkhlieh</h3>
+          <p>A vibrant pork salad bursting with fresh flavors. Thinly sliced pork mixed with onions, green chilies, and a squeeze of lime creates a refreshing dish perfect for warm days.</p>
+          <div class="card-tags">
+            <span class="card-tag">Salad</span>
+            <span class="card-tag">Pork</span>
+            <span class="card-tag">Refreshing</span>
+          </div>
+          <div class="card-footer">
+            <div class="tribe-indicator">
+              <i class="fas fa-users"></i>
+              <span>Khasi Specialty</span>
+            </div>
+            <div class="dish-rating">
+              <i class="fas fa-star"></i>
+              <span>4.8</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="food-card">
+        <div class="card-image">
+          <img src="https://assets.zeezest.com/images/PROD_Nakham-Bitchi-daily-cuisines_1627991162974_thumb_500.jpeg" alt="Nakham Bitchi">
+        </div>
+        <div class="card-content">
+          <h3>Nakham Bitchi</h3>
+          <p>A comforting Garo tribal soup made with dried fish, aromatic spices, and herbs. This warming broth is traditionally enjoyed during the cool monsoon evenings.</p>
+          <div class="card-tags">
+            <span class="card-tag">Soup</span>
+            <span class="card-tag">Fish</span>
+            <span class="card-tag">Comfort Food</span>
+          </div>
+          <div class="card-footer">
+            <div class="tribe-indicator">
+              <i class="fas fa-users"></i>
+              <span>Garo Specialty</span>
+            </div>
+            <div class="dish-rating">
+              <i class="fas fa-star"></i>
+              <span>4.6</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="food-card">
+        <div class="card-image">
+          <img src="https://wanderon-images.gumlet.io/blogs/new/2022/10/pumaloi.jpg" alt="Pumaloi">
+        </div>
+        <div class="card-content">
+          <h3>Pumaloi</h3>
+          <p>Fluffy steamed rice powder cooked to perfection in special earthen pots. This festive dish is often served during celebrations and paired with rich, spicy curries.</p>
+          <div class="card-tags">
+            <span class="card-tag">Rice</span>
+            <span class="card-tag">Festive</span>
+            <span class="card-tag">Steamed</span>
+          </div>
+          <div class="card-footer">
+            <div class="tribe-indicator">
+              <i class="fas fa-users"></i>
+              <span>Jaintia Specialty</span>
+            </div>
+            <div class="dish-rating">
+              <i class="fas fa-star"></i>
+              <span>4.7</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="food-card">
+        <div class="card-image">
+          <img src="https://thelocavore.in/wp-content/uploads/2023/10/Jadoh-Platter-Final-3-.jpg" alt="Tungtap">
+        </div>
+        <div class="card-content">
+          <h3>Tungtap</h3>
+          <p>A bold fermented fish chutney with fiery notes. This intense condiment adds depth to meals and is a staple in Khasi households, cherished for its unique umami flavor.</p>
+          <div class="card-tags">
+            <span class="card-tag">Condiment</span>
+            <span class="card-tag">Fermented</span>
+            <span class="card-tag">Spicy</span>
+          </div>
+          <div class="card-footer">
+            <div class="tribe-indicator">
+              <i class="fas fa-users"></i>
+              <span>Khasi Specialty</span>
+            </div>
+            <div class="dish-rating">
+              <i class="fas fa-star"></i>
+              <span>4.5</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="food-card">
+        <div class="card-image">
+          <img src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8YmFtYm9vJTIwc2hvb3R8ZW58MHx8MHx8fDA%3D&auto=format&fit=crop&w=500&q=60" alt="Bamboo Shoot Curry">
+        </div>
+        <div class="card-content">
+          <h3>Bamboo Shoot Curry</h3>
+          <p>Tender bamboo shoots cooked in a light, aromatic curry with local herbs. This vegetarian delight showcases Meghalaya's forest bounty and traditional cooking techniques.</p>
+          <div class="card-tags">
+            <span class="card-tag">Vegetarian</span>
+            <span class="card-tag">Curry</span>
+            <span class="card-tag">Forest Ingredient</span>
+          </div>
+          <div class="card-footer">
+            <div class="tribe-indicator">
+              <i class="fas fa-users"></i>
+              <span>All Tribes</span>
+            </div>
+            <div class="dish-rating">
+              <i class="fas fa-star"></i>
+              <span>4.4</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
